@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISA AMIS – Quản trị doanh nghiệp hợp nhất</title>
+<meta name="description" content="MISA AMIS gom tài chính, kinh doanh, nhân sự và điều hành về một nền tảng. Dữ liệu tức thời cho lãnh đạo, kết nối chi nhánh và công ty con, có AI hỗ trợ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1a36;
+  --ink-soft:#4a556f;
+  --line:#d9deea;
+  --paper:#ffffff;
+  --mist:#f1f4fa;
+  --blue:#1a4fd6;
+  --tc:#e8780c;   /* tài chính */
+  --kd:#cf2f86;   /* kinh doanh */
+  --ns:#4a45d1;   /* nhân sự */
+  --dh:#16995a;   /* điều hành */
+  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.6vw,3.9rem);font-weight:700}
+h2{font-size:clamp(1.8rem,3.2vw,2.7rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.005em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.lede{font-size:1.15rem;color:var(--ink-soft);max-width:62ch}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:20}
+
+/* nút */
+.btn{display:inline-block;font:600 1rem var(--body);padding:14px 22px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* đầu trang */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.15rem var(--display);text-decoration:none;margin-right:auto}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{padding:9px 16px;font-size:.95rem}
+
+/* hero */
+.hero{background:var(--mist);padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero .lede{margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.wheel{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+.wheel svg{width:100%;max-width:340px;height:auto;overflow:visible;margin:0 auto;display:block}
+.wheel-panel{min-height:150px}
+@media (min-width:1240px){.wheel{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px}.wheel-panel{min-height:0}}
+.seg{cursor:pointer;transform-origin:200px 200px;transition:transform .25s ease,opacity .25s ease;opacity:.45}
+.seg.on{opacity:1;transform:scale(1.06)}
+.seg:hover{opacity:.8}
+.seg.on:hover{opacity:1}
+.seg-label{font:700 15px var(--display);fill:#fff;pointer-events:none;text-anchor:middle}
+.hub-num{font:700 46px var(--display);fill:var(--ink);text-anchor:middle}
+.hub-txt{font:500 13px var(--body);fill:var(--ink-soft);text-anchor:middle}
+.wheel-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.wheel-tabs button{font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
+.wheel-tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.wheel-panel p{font-size:.95rem;color:var(--ink-soft);margin-bottom:12px}
+.apps{display:flex;flex-wrap:wrap;gap:6px}
+.apps li{font-size:.9rem;font-weight:500;padding:5px 11px;border-radius:6px;background:#fff;border-left:3px solid var(--c)}
+
+/* khối chung */
+.block{padding:88px 0}
+.block-head{margin-bottom:44px}
+.block-head .lede{margin-top:14px}
+
+/* ba nhóm yêu cầu */
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.needs h3{padding-bottom:12px;border-bottom:3px solid var(--ink);margin-bottom:16px}
+.needs li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+
+/* bốn giải pháp */
+.sol{padding:72px 0;background:var(--tint)}
+.sol-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.sol.flip .sol-text{order:2}
+.sol-for{display:inline-block;font-weight:600;font-size:.95rem;color:#fff;background:var(--c);padding:4px 12px;border-radius:6px;margin-bottom:16px}
+.sol-text p{margin-top:16px;color:var(--ink-soft);max-width:54ch}
+.sol-text ul{margin-top:20px}
+.sol-text li{padding:9px 0 9px 22px;position:relative;border-top:1px solid rgba(15,26,54,.1)}
+.sol-text li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:3px;background:var(--c)}
+.sol-tc{--c:var(--tc);--tint:#fdf4ea}
+.sol-kd{--c:var(--kd);--tint:#fcf0f6}
+.sol-ns{--c:var(--ns);--tint:#f1f0fc}
+.sol-dh{--c:var(--dh);--tint:#edf7f1}
+
+/* kết nối */
+.flow-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.flow-tabs button{font:600 1rem var(--body);padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.flow-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.lanes{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lanes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lanes.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lane{padding:22px;border-left:1px dashed var(--line)}
+.lane:first-child{border-left:0}
+.lane h3{font-size:1.1rem;margin-bottom:14px}
+.lane li{background:var(--mist);border-radius:8px;padding:10px 12px;font-size:.93rem;margin-top:8px;position:relative}
+.lane li+li::before{content:"";position:absolute;left:20px;top:-8px;height:8px;width:2px;background:var(--ink-soft)}
+.lane li.back{background:#fff;border:1px dashed var(--ink-soft);color:var(--ink-soft)}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:24px}
+.gains li{padding:10px 0;border-bottom:1px solid var(--line)}
+.gains b{font-weight:600}
+.diagram{margin-top:56px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.diagram img{border-radius:12px}
+.diagram p{color:var(--ink-soft);margin-top:14px}
+
+/* tập đoàn */
+.group{background:var(--ink);color:#fff}
+.group .lede{color:#b9c2d8}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:20px 20px 0 0;border-top:3px solid #3b4a72;position:relative}
+.steps li::before{content:counter(s);display:block;font:700 2.2rem var(--display);color:#ffb45c;margin-bottom:8px}
+.reports{margin-top:56px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+.reports p{color:#b9c2d8;margin-top:12px}
+.reports ul{columns:2;column-gap:40px}
+.reports li{padding:9px 0;border-bottom:1px solid #2b385c;break-inside:avoid;font-size:.95rem}
+
+/* AI */
+.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ai-list li{padding:18px 0;border-top:1px solid var(--line)}
+.ai-list li:last-child{border-bottom:1px solid var(--line)}
+.ai-list b{display:block;font:700 1.15rem var(--display)}
+.ai-list span{color:var(--ink-soft)}
+.ai-shot{margin-top:56px}
+.ai-shot img{border-radius:12px;border:1px solid var(--line)}
+.oneai{margin-top:56px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+.oneai p{color:var(--ink-soft);margin-top:12px}
+.oneai ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.oneai li{padding:14px 0;border-top:1px solid var(--line);font-weight:500}
+
+/* lộ trình */
+.road{background:var(--mist)}
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:t}
+.timeline>li{counter-increment:t;position:relative;padding:34px 18px 0 0}
+.timeline>li::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--ink)}
+.timeline>li::after{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.timeline>li.live::after{background:var(--dh);border-color:var(--dh)}
+.timeline>li:last-child::before{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+.timeline h3{font-size:1.1rem}
+@media (min-width:981px){.timeline h3{min-height:2.3em}}
+.timeline .dur{display:block;font-weight:600;color:var(--blue);font-size:.95rem;margin:4px 0 10px}
+.timeline ul li{font-size:.92rem;color:var(--ink-soft);padding:4px 0}
+.road-note{margin-top:36px;font-weight:500}
+
+/* vì sao */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.why li{padding:26px 0;border-top:1px solid var(--line)}
+.why p{color:var(--ink-soft);margin-top:8px;max-width:52ch}
+
+/* đăng ký */
+.signup{background:var(--ink);color:#fff}
+.signup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.signup .lede{color:#b9c2d8;margin-top:14px}
+.next{margin-top:32px;counter-reset:n}
+.next li{counter-increment:n;padding:12px 0 12px 44px;border-top:1px solid #2b385c;position:relative}
+.next li::before{content:counter(n);position:absolute;left:0;top:10px;font:700 1.2rem var(--display);color:#ffb45c}
+form{background:#fff;color:var(--ink);border-radius:14px;padding:32px}
+.field{margin-bottom:18px}
+label,legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px;padding:0}
+input[type=text],input[type=tel],select{width:100%;font:400 1rem var(--body);padding:12px 14px;border:1.5px solid #b7bfd1;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(26,79,214,.2)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.checks input{accent-color:var(--blue);width:16px;height:16px}
+form .btn{width:100%}
+.form-msg{margin-top:14px;font-weight:500;min-height:1.6em}
+.form-msg.err{color:#b3261e}
+.form-msg.ok{color:var(--dh)}
+
+footer{padding:32px 0;font-size:.92rem;color:var(--ink-soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media (max-width:980px){
+  .top nav{display:none}
+  .hero{padding:48px 0 56px}
+  .hero-grid,.sol-grid,.ai-grid,.signup-grid,.diagram,.reports,.oneai{grid-template-columns:minmax(0,1fr);gap:36px}
+  .sol.flip .sol-text{order:0}
+  .needs{grid-template-columns:minmax(0,1fr);gap:32px}
+  .block{padding:64px 0}
+  .sol{padding:56px 0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li{padding:16px 0 20px;display:grid;grid-template-columns:48px 1fr;align-items:baseline}
+  .steps li::before{margin:0}
+  .lanes.three,.lanes.four{grid-template-columns:minmax(0,1fr)}
+  .lane{border-left:0;border-top:1px dashed var(--line)}
+  .lane:first-child{border-top:0}
+  .gains,.why,.oneai ul{grid-template-columns:minmax(0,1fr)}
+  .reports ul{columns:1}
+  .timeline{grid-template-columns:minmax(0,1fr)}
+  .timeline>li{padding:0 0 28px 40px}
+  .timeline>li::before{top:0;bottom:0;left:8px;right:auto;width:3px;height:auto}
+  .timeline>li:last-child::before{background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 14px)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wheel svg{max-width:280px}
+  form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .seg{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="MISA AMIS">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1a12 12 0 0 1 12 12h-6a6 6 0 0 0-6-6z" fill="#e8780c"/><path d="M25 13a12 12 0 0 1-12 12v-6a6 6 0 0 0 6-6z" fill="#cf2f86"/><path d="M13 25A12 12 0 0 1 1 13h6a6 6 0 0 0 6 6z" fill="#4a45d1"/><path d="M1 13A12 12 0 0 1 13 1v6a6 6 0 0 0-6 6z" fill="#16995a"/></svg>
+      MISA AMIS
+    </a>
+    <nav aria-label="Mục lục">
+      <a href="#giai-phap">Giải pháp</a>
+      <a href="#ket-noi">Kết nối</a>
+      <a href="#tap-doan">Tập đoàn</a>
+      <a href="#ai">AI</a>
+      <a href="#lo-trinh">Lộ trình</a>
+    </nav>
+    <a class="btn" href="#dang-ky">Đăng ký demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Tài chính, kinh doanh, nhân sự, điều hành trên một nền tảng</h1>
+      <p class="lede">MISA AMIS gom dữ liệu của mọi phòng ban, chi nhánh và công ty con về một nơi. Lãnh đạo xem số liệu tức thời, không phải chờ từng bộ phận gửi báo cáo.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#dang-ky">Đăng ký demo</a>
+        <a class="btn btn-ghost" href="#lo-trinh">Xem lộ trình triển khai</a>
+      </div>
+    </div>
+
+    <div class="wheel" id="wheel">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g id="segs"></g>
+        <circle cx="200" cy="200" r="88" fill="#fff"/>
+        <text class="hub-num" x="200" y="208" id="hubNum">9</text>
+        <text class="hub-txt" x="200" y="232">ứng dụng</text>
+      </svg>
+      <div>
+        <div class="wheel-tabs" role="tablist" aria-label="Bốn nhóm ứng dụng" id="wheelTabs"></div>
+        <div class="wheel-panel" role="tabpanel" id="wheelPanel" aria-live="polite">
+          <p id="wheelDesc"></p>
+          <ul class="apps" id="wheelApps"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Mỗi bên cần một điều khác nhau ở hệ thống</h2>
+    </div>
+    <div class="needs">
+      <div>
+        <h3>Ban lãnh đạo</h3>
+        <ul>
+          <li>Hệ thống tinh gọn, đồng nhất trên một nền tảng để theo dõi hiệu quả toàn công ty.</li>
+          <li>Dữ liệu tức thời từ tài chính, nhân sự, kinh doanh đến điều hành.</li>
+          <li>AI tự động cảnh báo và đề xuất, giúp ra quyết định nhanh và đúng.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Các phòng ban</h3>
+        <ul>
+          <li>Đủ tính năng cho nghiệp vụ của từng phòng.</li>
+          <li>Dễ dùng, tùy biến được, bớt việc làm tay.</li>
+          <li>Báo cáo linh hoạt theo nhu cầu quản trị.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bộ phận IT</h3>
+        <ul>
+          <li>Tích hợp được với hệ thống bên ngoài qua API.</li>
+          <li>Bảo mật.</li>
+          <li>Triển khai và vận hành đơn giản.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="giai-phap">
+  <section class="sol sol-tc">
+    <div class="wrap sol-grid">
+      <div class="sol-text">
+        <span class="sol-for">Phòng tài chính kế toán</span>
+        <h2>AMIS Kế toán</h2>
+        <p>Bộ giải pháp tài chính kế toán đầy đủ, giúp doanh nghiệp quản trị tài chính mọi lúc, mọi nơi.</p>
+        <ul>
+          <li>Kế toán, mua hàng, kho, hóa đơn điện tử, thuế điện tử trong một bộ</li>
+          <li>Kết nối ngân hàng điện tử: chuyển tiền, tra số dư, đối chiếu giao dịch</li>
+          <li>Trợ lý AVA trả lời ngay về dòng tiền, tổng thu, tổng chi</li>
+          <li>Báo cáo hợp nhất cho mô hình nhiều công ty</li>
+        </ul>
+      </div>
+      <img src="assets/ke-toan-ava.png" alt="Màn hình tổng quan tài chính của AMIS Kế toán và trợ lý AVA trả lời về dòng tiền" width="1400" height="891" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sol sol-kd flip">
+    <div class="wrap sol-grid">
+      <div class="sol-text">
+        <span class="sol-for">Phòng kinh doanh, chăm sóc khách hàng</span>
+        <h2>AMIS CRM</h2>
+        <p>Giải pháp 2 trong 1: quản lý khách hàng, đơn hàng và quản lý đội sales đi thị trường.</p>
+        <ul>
+          <li>Marketing: thu thập liên hệ, phân loại, nuôi dưỡng khách tiềm năng</li>
+          <li>Bán hàng: tiếp cận, chào hàng, theo dõi thuyết phục, đàm phán hợp đồng</li>
+          <li>Chăm sóc: lập kế hoạch, xử lý yêu cầu hỗ trợ, khảo sát hài lòng</li>
+          <li>Nối sẵn với kế toán, hóa đơn điện tử, chữ ký số, tổng đài, Zalo</li>
+        </ul>
+      </div>
+      <img src="assets/crm.png" alt="Sơ đồ AMIS CRM gồm ba mảng marketing, bán hàng, chăm sóc và các kênh kết nối" width="1500" height="730" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sol sol-ns">
+    <div class="wrap sol-grid">
+      <div class="sol-text">
+        <span class="sol-for">Phòng nhân sự</span>
+        <h2>AMIS HRM</h2>
+        <p>Đủ nghiệp vụ từ hoạch định mục tiêu và nguồn lực, tuyển dụng, quan hệ lao động đến đào tạo, đãi ngộ.</p>
+        <ul>
+          <li>Tuyển dụng và hồ sơ nhân sự</li>
+          <li>Chấm công bằng GPS, QR code, khuôn mặt, vân tay</li>
+          <li>Tiền lương, bảo hiểm xã hội, thuế TNCN kê khai tự động</li>
+          <li>Mục tiêu KPI, OKR và đánh giá 360 độ</li>
+        </ul>
+      </div>
+      <img src="assets/hrm.png" alt="Sơ đồ AMIS HRM gồm tám ứng dụng nhân sự" width="1400" height="829" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sol sol-dh flip">
+    <div class="wrap sol-grid">
+      <div class="sol-text">
+        <span class="sol-for">Quản trị điều hành</span>
+        <h2>AMIS Văn phòng số</h2>
+        <p>Môi trường làm việc không giấy tờ, không quy trình thủ công. Năng suất tăng, chi phí giảm, cả công ty làm việc trên nền số.</p>
+        <ul>
+          <li>Công việc: giao việc, cập nhật tiến độ dự án tức thời</li>
+          <li>Quy trình: tự động hóa quy trình liên phòng ban</li>
+          <li>WeSign và eSign: ký tài liệu từ xa, không cần USB token</li>
+          <li>Văn thư, ghi chép, tài sản, phòng họp, mạng xã hội nội bộ</li>
+        </ul>
+      </div>
+      <img src="assets/van-phong-so.png" alt="Sơ đồ AMIS Văn phòng số gồm chín ứng dụng điều hành" width="1400" height="752" loading="lazy">
+    </div>
+  </section>
+</div>
+
+<section class="block" id="ket-noi">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Dữ liệu chạy xuyên phòng ban, không ai phải nhập lại</h2>
+      <p class="lede">Đơn hàng sales chốt ngoài thị trường tự về kế toán và kho. Hàng sắp hết thì yêu cầu mua tự sinh. Dưới đây là hai luồng hay gặp nhất.</p>
+    </div>
+
+    <div class="flow-tabs" role="tablist" aria-label="Luồng nghiệp vụ">
+      <button role="tab" id="tab-ban" aria-controls="flow-ban" aria-selected="true">Bán hàng, kế toán, kho</button>
+      <button role="tab" id="tab-mua" aria-controls="flow-mua" aria-selected="false" tabindex="-1">Mua hàng</button>
+    </div>
+
+    <div role="tabpanel" id="flow-ban" aria-labelledby="tab-ban">
+      <div class="lanes three">
+        <div class="lane">
+          <h3>Sales</h3>
+          <ol>
+            <li>NVKD đi thị trường, cổng thông tin hoặc sàn thương mại điện tử ghi nhận nhu cầu</li>
+            <li>Lập đơn đặt hàng trên AMIS CRM</li>
+            <li class="back">Nhận lại tình trạng thanh toán, công nợ, hóa đơn, xuất kho</li>
+          </ol>
+        </div>
+        <div class="lane">
+          <h3>Kế toán</h3>
+          <ol>
+            <li>Đơn đặt hàng tự chuyển sang AMIS Kế toán</li>
+            <li>Xuất hóa đơn, lập phiếu thu</li>
+            <li>Lập phiếu xuất kho</li>
+          </ol>
+        </div>
+        <div class="lane">
+          <h3>Kho và vận chuyển</h3>
+          <ol>
+            <li>Nhận đơn hàng xuất kho</li>
+            <li>Lệnh xuất kho</li>
+            <li>Giao hàng</li>
+          </ol>
+        </div>
+      </div>
+      <ul class="gains">
+        <li><b>Sales:</b> chốt đơn trên di động, đơn tự về kế toán và kho ngay.</li>
+        <li><b>Kế toán:</b> nhận đơn tức thì, xuất hóa đơn và theo dõi công nợ bằng 1 click.</li>
+        <li><b>Kho:</b> nhận lệnh xuất ngay khi sales xác nhận, giao hàng nhanh hơn.</li>
+        <li><b>Lãnh đạo:</b> thấy toàn bộ dòng chảy đơn hàng mà không chờ báo cáo.</li>
+      </ul>
+    </div>
+
+    <div role="tabpanel" id="flow-mua" aria-labelledby="tab-mua" hidden>
+      <div class="lanes four">
+        <div class="lane">
+          <h3>Sales</h3>
+          <ol>
+            <li>Phát hiện hết hàng trong kho</li>
+            <li>Gửi yêu cầu mua sắm, chờ phê duyệt</li>
+            <li class="back">Nhận lại số lượng đã nhập kho</li>
+          </ol>
+        </div>
+        <div class="lane">
+          <h3>Mua hàng</h3>
+          <ol>
+            <li>Nhận yêu cầu mua hàng đã duyệt</li>
+            <li>Lập đơn mua hàng</li>
+            <li class="back">Nhận lại tình trạng nhập hàng từ kho</li>
+          </ol>
+        </div>
+        <div class="lane">
+          <h3>Kho</h3>
+          <ol>
+            <li>Đơn mua hàng cần nhập kho</li>
+            <li>Lệnh nhập kho</li>
+          </ol>
+        </div>
+        <div class="lane">
+          <h3>Kế toán</h3>
+          <ol>
+            <li>Đơn mua hàng</li>
+            <li>Chứng từ mua hàng</li>
+            <li>Phiếu nhập kho, tham chiếu tự động với chứng từ</li>
+          </ol>
+        </div>
+      </div>
+      <ul class="gains">
+        <li>Chủ động đặt mua khi hàng sắp hết, giảm rủi ro cháy hàng.</li>
+        <li>Đối chiếu tự động 3 chiều: đặt hàng, nhập kho, hóa đơn.</li>
+      </ul>
+    </div>
+
+    <div class="diagram">
+      <div>
+        <h3>Kế toán nằm ở giữa, mọi phòng ban nối vào</h3>
+        <p>Mua hàng, bán hàng, nhân sự, điều hành, ngân hàng điện tử, hóa đơn điện tử và thuế điện tử đều đổ số liệu về kế toán. MISA AMIS cũng nối sẵn với hơn 10 ngân hàng, cổng thuế, bảo hiểm xã hội, sàn thương mại điện tử và các cổng thanh toán.</p>
+      </div>
+      <img src="assets/ket-noi-he-thong.png" alt="Lưu đồ kết nối: kế toán ở trung tâm, nối với mua hàng, bán hàng, điều hành, nhân sự, ngân hàng điện tử, hóa đơn điện tử, thuế điện tử" width="1500" height="1083" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="block group" id="tap-doan">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Hợp nhất số liệu chi nhánh và công ty con</h2>
+      <p class="lede">Công ty mẹ, công ty con, chi nhánh phụ thuộc hay độc lập đều nằm trên một cây tổ chức. Công ty con gửi dữ liệu lên, công ty mẹ lập báo cáo tài chính hợp nhất theo năm bước.</p>
+    </div>
+    <ol class="steps">
+      <li>Khai báo các công ty con được hợp nhất báo cáo tài chính</li>
+      <li>Công ty con gửi dữ liệu báo cáo</li>
+      <li>Công ty mẹ tập hợp dữ liệu</li>
+      <li>Xử lý lợi thế thương mại</li>
+      <li>Lập báo cáo tài chính hợp nhất ở công ty mẹ</li>
+    </ol>
+    <div class="reports">
+      <div>
+        <h3>Báo cáo tập đoàn có sẵn</h3>
+        <p>Vài mẫu trong danh sách báo cáo tổng hợp nhiều công ty của AMIS Kế toán.</p>
+      </div>
+      <ul>
+        <li>Bảng kê số dư tiền nhiều công ty</li>
+        <li>Phân tích dòng tiền nhiều công ty</li>
+        <li>Phân tích doanh thu, chi phí nhiều công ty</li>
+        <li>Kết quả kinh doanh nhiều công ty</li>
+        <li>Bảng cân đối kế toán nhiều công ty</li>
+        <li>Tổng hợp công nợ theo đối tượng (tập đoàn)</li>
+        <li>Phân tích công nợ phải thu, phải trả theo tuổi nợ</li>
+        <li>Tình hình thực hiện ngân sách (tập đoàn)</li>
+        <li>Tình hình thực hiện nghĩa vụ với nhà nước</li>
+        <li>Sổ tài sản cố định (tập đoàn)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ai">
+  <div class="wrap">
+    <div class="ai-grid">
+      <div>
+        <div class="block-head">
+          <h2>AI làm trợ lý điều hành cho CEO</h2>
+          <p class="lede">Hỏi trợ lý AVA bằng câu thường ngày, ví dụ “dự đoán doanh thu đến cuối năm”, và nhận câu trả lời kèm biểu đồ.</p>
+        </div>
+        <ul class="ai-list">
+          <li><b>Báo cáo theo thời gian thực</b><span>Ban lãnh đạo có số liệu ngay khi cần.</span></li>
+          <li><b>Phân tích và dự báo</b><span>Các chỉ số phục vụ điều hành được phân tích, dự báo sẵn.</span></li>
+          <li><b>Đề xuất hành động</b><span>AI gợi ý hướng xử lý để lãnh đạo cân nhắc.</span></li>
+        </ul>
+      </div>
+      <img src="assets/ava-du-bao.png" alt="Trợ lý số MISA AVA trả lời câu hỏi dự đoán doanh thu sáu tháng cuối năm kèm biểu đồ" width="1100" height="993" loading="lazy">
+    </div>
+
+    <div class="ai-shot">
+      <img src="assets/bao-cao-ceo.png" alt="Bốn màn hình báo cáo quản trị cho CEO: kinh doanh, cơ hội, tài chính, chỉ số tài chính" width="1700" height="746" loading="lazy">
+    </div>
+
+    <div class="oneai">
+      <div>
+        <h3>MISA AMIS One AI</h3>
+        <p>Nền tảng AI dùng chung cho cả công ty.</p>
+      </div>
+      <ul>
+        <li>Một tài khoản, dùng được nhiều mô hình AI</li>
+        <li>Trang bị AI cho toàn bộ nhân sự</li>
+        <li>Chủ động cấp phát, thu hồi và kiểm soát chi phí</li>
+        <li>Dùng tốt trên cả web và mobile</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block road" id="lo-trinh">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Lộ trình triển khai</h2>
+      <p class="lede">Sáu chặng, từ ký hợp đồng đến lúc cả công ty dùng ổn định.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <h3>Ký kết hợp đồng</h3>
+        <span class="dur">Khoảng 1 tuần</span>
+        <ul>
+          <li>Hai bên ký hợp đồng, thanh toán</li>
+          <li>MISA cấp bản quyền</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Chuẩn bị và thiết lập</h3>
+        <span class="dur">20 ngày</span>
+        <ul>
+          <li>Dựng cơ cấu tổ chức</li>
+          <li>Kích hoạt và phân quyền</li>
+          <li>Tư vấn giải pháp theo nhu cầu từng phòng</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Đào tạo và chạy thử</h3>
+        <span class="dur">30 ngày</span>
+        <ul>
+          <li>Đào tạo sử dụng, có tài liệu hướng dẫn</li>
+          <li>Tổng hợp ý kiến, đánh giá</li>
+          <li>Điều chỉnh, bổ sung</li>
+        </ul>
+      </li>
+      <li class="live">
+        <h3>Go live</h3>
+        <span class="dur">Chạy chính thức</span>
+        <ul>
+          <li>Toàn công ty chuyển sang làm việc trên MISA AMIS</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Nghiệm thu</h3>
+        <span class="dur">45 đến 60 ngày</span>
+        <ul>
+          <li>Bàn giao giải pháp</li>
+          <li>Ký biên bản nghiệm thu</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Hỗ trợ sử dụng</h3>
+        <span class="dur">Liên tục</span>
+        <ul>
+          <li>MISA hỗ trợ trong suốt thời gian dùng phần mềm</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="road-note">Cả lộ trình thường mất 4 đến 6 tháng.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Vì sao nên chọn MISA AMIS</h2>
+    </div>
+    <ul class="why">
+      <li>
+        <h3>Đáp ứng đủ bài toán nghiệp vụ</h3>
+        <p>Mọi nghiệp vụ của các phòng ban trong doanh nghiệp đều có ứng dụng tương ứng.</p>
+      </li>
+      <li>
+        <h3>Dữ liệu liên thông</h3>
+        <p>Kết nối với các phần mềm bên trong và bên ngoài nền tảng MISA AMIS.</p>
+      </li>
+      <li>
+        <h3>Có AI và AI agent</h3>
+        <p>Công nghệ mới được đưa thẳng vào công việc hằng ngày để tăng năng suất.</p>
+      </li>
+      <li>
+        <h3>An toàn thông tin ở cấp độ rất cao</h3>
+        <p>Data Center Tier III, ISO 27001, CSA STAR. MISA tham gia liên minh với các tổ chức an ninh mạng quốc gia NCSC và VNCERT/CC.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block signup" id="dang-ky">
+  <div class="wrap signup-grid">
+    <div>
+      <h2>Đăng ký demo theo đúng mô hình công ty anh chị</h2>
+      <p class="lede">Để lại thông tin, chuyên viên MISA sẽ gọi lại để hẹn lịch. Sau đó hai bên đi qua sáu việc:</p>
+      <ol class="next">
+        <li>MISA gửi bảng khảo sát chi tiết nhu cầu</li>
+        <li>Doanh nghiệp chuẩn bị và gửi các yêu cầu về hệ thống</li>
+        <li>Hai bên cùng demo và chốt phạm vi triển khai</li>
+        <li>MISA gửi các danh mục cần thiết lập ban đầu</li>
+        <li>Thống nhất hợp đồng</li>
+        <li>Triển khai hệ thống theo từng giai đoạn</li>
+      </ol>
+    </div>
+
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="f-name">Họ và tên</label>
+        <input type="text" id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-phone">Số điện thoại</label>
+        <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="field">
+        <label for="f-company">Tên công ty</label>
+        <input type="text" id="f-company" name="company" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="f-size">Quy mô nhân sự</label>
+        <select id="f-size" name="size">
+          <option>Dưới 50 người</option>
+          <option>50 đến 200 người</option>
+          <option>200 đến 500 người</option>
+          <option>Trên 500 người</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Mảng đang quan tâm</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="interest" value="Kế toán"> Kế toán</label>
+          <label><input type="checkbox" name="interest" value="CRM"> Kinh doanh</label>
+          <label><input type="checkbox" name="interest" value="HRM"> Nhân sự</label>
+          <label><input type="checkbox" name="interest" value="Văn phòng số"> Văn phòng số</label>
+        </div>
+      </fieldset>
+      <button class="btn" type="submit">Đăng ký demo</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="contactLine"></span>
+    <span>MISA AMIS – nền tảng quản trị doanh nghiệp hợp nhất</span>
+  </div>
+</footer>
+
+<script>
+/* ====== Chỗ cần điền trước khi đưa trang lên mạng ====== */
+const CONFIG = {
+  // Nơi nhận form: URL Google Apps Script, Formspree... Để trống thì form chưa gửi đi đâu.
+  formEndpoint: "",
+  // Người tư vấn hiện ở chân trang (đang lấy theo slide gốc).
+  contactName: "Nguyễn Phạm Khánh Minh",
+  contactRole: "Chuyên viên tư vấn triển khai giải pháp chuyển đổi số",
+  contactPhone: ""
+};
+
+/* ====== Vòng tròn bốn nhóm ứng dụng ====== */
+const GROUPS = [
+  { key:"tc", name:"Tài chính", color:"#e8780c", from:-88, to:-2,
+    desc:"Bộ giải pháp quản lý hoạt động tài chính kế toán của doanh nghiệp.",
+    apps:["Kế toán","Hóa đơn điện tử","Chữ ký số","Mua hàng","Kho hàng","Thuế điện tử","Ngân hàng điện tử","Kế toán dịch vụ","Vay vốn doanh nghiệp"] },
+  { key:"kd", name:"Kinh doanh", color:"#cf2f86", from:2, to:88,
+    desc:"Bộ giải pháp CRM quản lý marketing, bán hàng, chăm sóc khách hàng.",
+    apps:["Marketing","CRM","Khuyến mại","Cửa hàng","Nhà hàng"] },
+  { key:"ns", name:"Nhân sự", color:"#4a45d1", from:92, to:178,
+    desc:"Bộ giải pháp phục vụ công tác quản trị nguồn nhân lực.",
+    apps:["Tuyển dụng","Thông tin nhân sự","Mục tiêu","Đánh giá","Chấm công","Tiền lương","Bảo hiểm xã hội","Thuế TNCN"] },
+  { key:"dh", name:"Điều hành", color:"#16995a", from:182, to:268,
+    desc:"Bộ giải pháp quản trị công việc, giao tiếp nội bộ, điều hành văn phòng số.",
+    apps:["One AI","Công việc","Quy trình","Hợp đồng điện tử","Ghi chép","Văn thư","Tài sản","Mạng xã hội","Chat","Phòng họp","Workflow"] }
+];
+const NS = "http://www.w3.org/2000/svg";
+const pt = (r, deg) => { const a = deg * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
+function arc(from, to, r1, r2){
+  const [x1,y1] = pt(r2, from), [x2,y2] = pt(r2, to), [x3,y3] = pt(r1, to), [x4,y4] = pt(r1, from);
+  return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`;
+}
+const segs = document.getElementById("segs"), tabs = document.getElementById("wheelTabs");
+GROUPS.forEach((g, i) => {
+  const grp = document.createElementNS(NS, "g"); grp.setAttribute("class", "seg"); grp.dataset.i = i;
+  const p = document.createElementNS(NS, "path"); p.setAttribute("d", arc(g.from, g.to, 100, 180)); p.setAttribute("fill", g.color);
+  const t = document.createElementNS(NS, "text"); const [tx, ty] = pt(140, (g.from + g.to) / 2);
+  t.setAttribute("x", tx); t.setAttribute("y", ty + 5); t.setAttribute("class", "seg-label"); t.textContent = g.name;
+  grp.append(p, t); grp.addEventListener("click", () => pick(i)); segs.append(grp);
+
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", "wheelPanel"); b.style.setProperty("--c", g.color); b.textContent = g.name;
+  b.addEventListener("click", () => pick(i)); tabs.append(b);
+});
+function pick(i){
+  const g = GROUPS[i];
+  [...segs.children].forEach((s, n) => s.classList.toggle("on", n === i));
+  [...tabs.children].forEach((b, n) => b.setAttribute("aria-selected", n === i));
+  document.getElementById("hubNum").textContent = g.apps.length;
+  document.getElementById("wheelDesc").textContent = g.desc;
+  const ul = document.getElementById("wheelApps"); ul.style.setProperty("--c", g.color);
+  ul.replaceChildren(...g.apps.map(a => { const li = document.createElement("li"); li.textContent = a; return li; }));
+}
+pick(0);
+
+/* ====== Tab luồng nghiệp vụ ====== */
+const flowTabs = [...document.querySelectorAll(".flow-tabs [role=tab]")];
+function showFlow(tab){
+  flowTabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+flowTabs.forEach((t, i) => {
+  t.addEventListener("click", () => showFlow(t));
+  t.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const next = flowTabs[(i + (e.key === "ArrowRight" ? 1 : flowTabs.length - 1)) % flowTabs.length];
+    next.focus(); showFlow(next);
+  });
+});
+
+/* ====== Chân trang ====== */
+document.getElementById("contactLine").textContent =
+  [CONFIG.contactName, CONFIG.contactRole, CONFIG.contactPhone].filter(Boolean).join(", ");
+
+/* ====== Form đăng ký ====== */
+const form = document.getElementById("signupForm"), msg = document.getElementById("formMsg");
+const say = (text, cls) => { msg.textContent = text; msg.className = "form-msg " + cls; };
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const name = d.get("name").trim(), phone = d.get("phone").replace(/[\s.\-]/g, ""), company = d.get("company").trim();
+  if (!name) { say("Anh chị điền giúp họ tên.", "err"); form.name.focus(); return; }
+  if (!/^(\+84|0)\d{9,10}$/.test(phone)) { say("Số điện thoại chưa đúng, ví dụ 0912345678.", "err"); form.phone.focus(); return; }
+  if (!company) { say("Anh chị điền giúp tên công ty.", "err"); form.company.focus(); return; }
+  if (!CONFIG.formEndpoint) { say("Form chưa nối nơi nhận. Điền formEndpoint trong CONFIG để nhận đăng ký.", "err"); return; }
+  const btn = form.querySelector("button"); btn.disabled = true;
+  try {
+    const body = new URLSearchParams({ name, phone, company, size: d.get("size"), interest: d.getAll("interest").join(", ") });
+    await fetch(CONFIG.formEndpoint, { method: "POST", body, mode: "no-cors" });
+    form.reset(); say("Đã đăng ký. MISA sẽ gọi lại cho anh chị trong giờ làm việc.", "ok");
+  } catch {
+    say("Chưa gửi được do lỗi mạng. Anh chị bấm đăng ký lại giúp.", "err");
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
