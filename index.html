@@ -7,7 +7,7 @@
 <meta name="description" content="MISA AMIS gom tài chính, kinh doanh, nhân sự và điều hành về một nền tảng. Dữ liệu tức thời cho lãnh đạo, kết nối chi nhánh và công ty con, có AI hỗ trợ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0f1a36;
@@ -20,8 +20,8 @@
   --kd:#cf2f86;   /* kinh doanh */
   --ns:#4a45d1;   /* nhân sự */
   --dh:#16995a;   /* điều hành */
-  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
-  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1180px;
 }
 *{box-sizing:border-box}
@@ -91,23 +91,44 @@ ul,ol{margin:0;padding:0;list-style:none}
 .float .call{background:#e8380c}
 .float svg{width:24px;height:24px}
 
-.wheel{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
-.wheel svg{width:100%;max-width:340px;height:auto;overflow:visible;margin:0 auto;display:block}
-.wheel-panel{min-height:150px}
-@media (min-width:1240px){.wheel{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px}.wheel-panel{min-height:0}}
-.seg{cursor:pointer;transform-origin:200px 200px;transition:transform .25s ease,opacity .25s ease;opacity:.45}
-.seg.on{opacity:1;transform:scale(1.06)}
-.seg:hover{opacity:.8}
-.seg.on:hover{opacity:1}
-.seg-label{font:700 15px var(--display);fill:#fff;pointer-events:none;text-anchor:middle}
-.hub-num{font:700 46px var(--display);fill:var(--ink);text-anchor:middle}
-.hub-txt{font:500 13px var(--body);fill:var(--ink-soft);text-anchor:middle}
-.wheel-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.wheel-tabs button{font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
-.wheel-tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.wheel{display:grid;gap:8px}
+.scene{width:100%;max-width:620px;height:auto;overflow:visible;margin:0 auto;display:block}
+.scene .slab{stroke-width:14;stroke-linejoin:round}
+.scene .top{fill:#e3ebff;stroke:#e3ebff;transition:fill .3s,stroke .3s}
+.scene .side{fill:#7f9dff;stroke:#7f9dff;transition:fill .3s,stroke .3s}
+.scene .shade{fill:rgba(27,73,245,.22);filter:blur(12px)}
+.sat{cursor:pointer}
+.sat .bob{animation:bob 4.5s ease-in-out infinite;animation-delay:var(--d)}
+.sat image{filter:drop-shadow(0 6px 5px rgba(15,26,54,.22));transition:transform .3s}
+.sat.on image{transform:translateY(-7px)}
+.sat.on .top{fill:var(--tint);stroke:var(--tint)}
+.sat.on .side{fill:var(--c);stroke:var(--c)}
+.sat .lbl rect{fill:#fff;stroke:var(--line);transition:fill .3s}
+.sat .lbl text{font:700 16px var(--body);fill:var(--ink);text-anchor:middle}
+.sat.on .lbl rect{fill:var(--c);stroke:var(--c)}
+.sat.on .lbl text{fill:#fff}
+.wire{fill:none;stroke:#7f9dff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 9;animation:wire 1.2s linear infinite;transition:stroke .3s}
+.wire.on{stroke:var(--c);stroke-width:3.5}
+.core-side{fill:#2f4fd8;stroke:#2f4fd8}
+.core-base{fill:#bccdff;stroke:#bccdff}
+.scene .core-top{fill:#fff;stroke:#fff}
+.backdrop{fill:#d3dfff;filter:blur(40px);opacity:.7}
+.core-logo{animation:bob 3.6s ease-in-out infinite}
+.core-name{font:700 17px var(--body);fill:var(--ink);text-anchor:middle}
+.pulse{fill:none;stroke:#5993ff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
+.pulse.p2{animation-delay:1.4s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes wire{to{stroke-dashoffset:-10}}
+@keyframes pulse{from{transform:scale(.5);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.wheel-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.wheel-tabs button{font:500 .9rem var(--body);padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
+.wheel-tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.wheel-panel{min-height:176px}
 .wheel-panel p{font-size:.95rem;color:var(--ink-soft);margin-bottom:12px}
 .apps{display:flex;flex-wrap:wrap;gap:6px}
-.apps li{font-size:.9rem;font-weight:500;padding:5px 11px;border-radius:6px;background:#fff;border-left:3px solid var(--c)}
+.apps li{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(15,26,54,.12)}
+.apps li:not(:has(img)){padding-left:12px}
+.apps img{width:22px;height:22px}
 
 /* khối chung */
 .block{padding:88px 0}
@@ -303,14 +324,15 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .wheel svg{max-width:280px}
+  .sat .lbl{display:none}
+  .wheel-panel{min-height:230px}
   form{padding:22px}
   .stats{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .seg{transition:none}
-  .pic-link,.hub-logo::before,.rise{animation:none}
+  .pic-link,.hub-logo::before,.rise,.sat .bob,.wire,.core-logo,.pulse{animation:none}
 }
 </style>
 </head>
@@ -355,15 +377,10 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
     </div>
 
     <div class="wheel" id="wheel">
-      <svg viewBox="0 0 400 400" aria-hidden="true">
-        <g id="segs"></g>
-        <circle cx="200" cy="200" r="88" fill="#fff"/>
-        <text class="hub-num" x="200" y="208" id="hubNum">9</text>
-        <text class="hub-txt" x="200" y="232">ứng dụng</text>
-      </svg>
+      <svg class="scene" id="scene" viewBox="0 0 640 540" aria-hidden="true"></svg>
       <div>
         <div class="wheel-tabs" role="tablist" aria-label="Bốn nhóm ứng dụng" id="wheelTabs"></div>
-        <div class="wheel-panel" role="tabpanel" id="wheelPanel" aria-live="polite">
+        <div class="wheel-panel" role="tabpanel" id="wheelPanel">
           <p id="wheelDesc"></p>
           <ul class="apps" id="wheelApps"></ul>
         </div>
@@ -870,49 +887,69 @@ const CONFIG = {
   contactPhone: "0778811655"
 };
 
-/* ====== Vòng tròn bốn nhóm ứng dụng ====== */
+/* ====== Bốn nhóm ứng dụng quanh nền tảng ====== */
 const GROUPS = [
-  { key:"tc", name:"Tài chính", color:"#e8780c", from:-88, to:-2,
+  { name:"Tài chính", color:"#e8780c", tint:"#ffe6cc", x:515, y:115, icons:["ketoan","meinvoice","khohang"],
     desc:"Bộ giải pháp quản lý hoạt động tài chính kế toán của doanh nghiệp.",
-    apps:["Kế toán","Hóa đơn điện tử","Chữ ký số","Mua hàng","Kho hàng","Thuế điện tử","Ngân hàng điện tử","Kế toán dịch vụ","Vay vốn doanh nghiệp"] },
-  { key:"kd", name:"Kinh doanh", color:"#cf2f86", from:2, to:88,
+    apps:[["Kế toán","ketoan"],["Hóa đơn điện tử","meinvoice"],["Chữ ký số","esign"],["Mua hàng","muahang"],["Kho hàng","khohang"],["Thuế điện tử","mtax"],["Ngân hàng điện tử"],["Kế toán dịch vụ"],["Vay vốn doanh nghiệp"]] },
+  { name:"Kinh doanh", color:"#cf2f86", tint:"#fddcec", x:515, y:425, icons:["crm","aimarketing","khuyenmai"],
     desc:"Bộ giải pháp CRM quản lý marketing, bán hàng, chăm sóc khách hàng.",
-    apps:["Marketing","CRM","Khuyến mại","Cửa hàng","Nhà hàng"] },
-  { key:"ns", name:"Nhân sự", color:"#4a45d1", from:92, to:178,
+    apps:[["Marketing","aimarketing"],["CRM","crm"],["Khuyến mại","khuyenmai"],["Cửa hàng","eshop"],["Nhà hàng","cukcuk"]] },
+  { name:"Nhân sự", color:"#4a45d1", tint:"#e2dfff", x:125, y:425, icons:["tuyendung","chamcong2","tienluong"],
     desc:"Bộ giải pháp phục vụ công tác quản trị nguồn nhân lực.",
-    apps:["Tuyển dụng","Thông tin nhân sự","Mục tiêu","Đánh giá","Chấm công","Tiền lương","Bảo hiểm xã hội","Thuế TNCN"] },
-  { key:"dh", name:"Điều hành", color:"#16995a", from:182, to:268,
+    apps:[["Tuyển dụng","tuyendung"],["Thông tin nhân sự","thongtinnhansu"],["Mục tiêu","muctieu"],["Đánh giá","danhgia"],["Chấm công","chamcong2"],["Tiền lương","tienluong"],["Bảo hiểm xã hội","bhxh"],["Thuế TNCN","thuetncn"]] },
+  { name:"Điều hành", color:"#16995a", tint:"#d5f3e2", x:125, y:115, icons:["congviec","quytrinh","chat"],
     desc:"Bộ giải pháp quản trị công việc, giao tiếp nội bộ, điều hành văn phòng số.",
-    apps:["One AI","Công việc","Quy trình","Hợp đồng điện tử","Ghi chép","Văn thư","Tài sản","Mạng xã hội","Chat","Phòng họp","Workflow"] }
+    apps:[["One AI","oneai"],["Công việc","congviec"],["Quy trình","quytrinh"],["Hợp đồng điện tử","wesign"],["Ghi chép","ghichep"],["Văn thư","vanthu"],["Tài sản","taisan"],["Mạng xã hội","mangxahoi"],["Chat","chat"],["Phòng họp","phonghop"],["Workflow","workflow"]] }
 ];
-const NS = "http://www.w3.org/2000/svg";
-const pt = (r, deg) => { const a = deg * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
-function arc(from, to, r1, r2){
-  const [x1,y1] = pt(r2, from), [x2,y2] = pt(r2, to), [x3,y3] = pt(r1, to), [x4,y4] = pt(r1, from);
-  return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`;
-}
-const segs = document.getElementById("segs"), tabs = document.getElementById("wheelTabs");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rh = (cx, cy, w) => `${cx},${cy - w / 2} ${cx + w},${cy} ${cx},${cy + w / 2} ${cx - w},${cy}`;
+const wirePath = (g) => { const ex = g.x < 320 ? 200 : 440, mx = (g.x + ex) / 2; return `M${g.x} ${g.y}C${mx} ${g.y} ${mx} 270 ${ex} 270`; };
+const scene = document.getElementById("scene"), tabs = document.getElementById("wheelTabs");
+scene.innerHTML = `
+  <ellipse class="backdrop" cx="320" cy="280" rx="250" ry="190"/>
+  ${GROUPS.map((g, i) => `<path class="wire" style="--c:${g.color}" d="${wirePath(g)}"/>` + (calm ? "" :
+    `<circle r="5" fill="${g.color}"><animateMotion dur="2.6s" begin="-${i * .65}s" repeatCount="indefinite" path="${wirePath(g)}"/></circle>`)).join("")}
+  <ellipse class="shade" cx="320" cy="330" rx="190" ry="60"/>
+  <polygon class="slab core-base" points="${rh(320, 300, 180)}"/>
+  <polygon class="slab core-side" points="${rh(320, 286, 128)}"/>
+  <polygon class="slab top core-top" points="${rh(320, 270, 128)}"/>
+  <ellipse class="pulse" cx="320" cy="262" rx="46" ry="23"/><ellipse class="pulse p2" cx="320" cy="262" rx="46" ry="23"/>
+  <g class="core-logo"><image href="assets/logo-amis.svg" x="274" y="172" width="92" height="92"/></g>
+  <text class="core-name" x="320" y="306">MISA AMIS</text>
+  ${GROUPS.map((g, i) => `<g class="sat" data-i="${i}" style="--c:${g.color};--tint:${g.tint};--d:${-i * 1.1}s">
+    <ellipse class="shade" cx="${g.x}" cy="${g.y + 44}" rx="84" ry="26"/>
+    <g class="bob">
+      <polygon class="slab side" points="${rh(g.x, g.y + 13, 92)}"/>
+      <polygon class="slab top" points="${rh(g.x, g.y, 92)}"/>
+      ${g.icons.map((k, n) => `<image href="assets/apps/${k}.svg" x="${g.x - 66 + n * 44}" y="${g.y - (n === 1 ? 66 : 52)}" width="44" height="44"/>`).join("")}
+    </g>
+    <g class="lbl"><rect x="${g.x - 60}" y="${g.y + 66}" width="120" height="32" rx="16"/><text x="${g.x}" y="${g.y + 87.5}">${g.name}</text></g>
+  </g>`).join("")}`;
+const sats = [...scene.querySelectorAll(".sat")], wires = [...scene.querySelectorAll(".wire")];
+let tour = null;
+const stopTour = () => { clearInterval(tour); tour = null; };
 GROUPS.forEach((g, i) => {
-  const grp = document.createElementNS(NS, "g"); grp.setAttribute("class", "seg"); grp.dataset.i = i;
-  const p = document.createElementNS(NS, "path"); p.setAttribute("d", arc(g.from, g.to, 100, 180)); p.setAttribute("fill", g.color);
-  const t = document.createElementNS(NS, "text"); const [tx, ty] = pt(140, (g.from + g.to) / 2);
-  t.setAttribute("x", tx); t.setAttribute("y", ty + 5); t.setAttribute("class", "seg-label"); t.textContent = g.name;
-  grp.append(p, t); grp.addEventListener("click", () => pick(i)); segs.append(grp);
-
   const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
   b.setAttribute("aria-controls", "wheelPanel"); b.style.setProperty("--c", g.color); b.textContent = g.name;
-  b.addEventListener("click", () => pick(i)); tabs.append(b);
+  b.addEventListener("click", () => { stopTour(); pick(i); }); tabs.append(b);
+  sats[i].addEventListener("click", () => { stopTour(); pick(i); });
 });
+let current = 0;
 function pick(i){
-  const g = GROUPS[i];
-  [...segs.children].forEach((s, n) => s.classList.toggle("on", n === i));
+  const g = GROUPS[i]; current = i;
+  sats.forEach((s, n) => s.classList.toggle("on", n === i));
+  wires.forEach((w, n) => w.classList.toggle("on", n === i));
   [...tabs.children].forEach((b, n) => b.setAttribute("aria-selected", n === i));
-  document.getElementById("hubNum").textContent = g.apps.length;
   document.getElementById("wheelDesc").textContent = g.desc;
-  const ul = document.getElementById("wheelApps"); ul.style.setProperty("--c", g.color);
-  ul.replaceChildren(...g.apps.map(a => { const li = document.createElement("li"); li.textContent = a; return li; }));
+  document.getElementById("wheelApps").innerHTML = g.apps.map(([name, k]) =>
+    `<li>${k ? `<img src="assets/apps/${k}.svg" alt="" width="22" height="22">` : ""}${name}</li>`).join("");
 }
 pick(0);
+if (!calm) {
+  tour = setInterval(() => pick((current + 1) % GROUPS.length), 3500);
+  document.getElementById("wheel").addEventListener("pointerenter", stopTour, { once:true });
+}
 
 /* ====== Bức tranh đáp ứng theo ngành ====== */
 const APPS = {
