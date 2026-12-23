@@ -153,6 +153,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .diagram img{border-radius:12px}
 .diagram p{color:var(--ink-soft);margin-top:14px}
 
+/* theo ngành */
+.industry{background:var(--mist)}
+.ind-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ind-tabs button{font:500 .95rem var(--body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ind-tabs button:hover{border-color:var(--blue)}
+.ind-tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.ind-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ind-fig a{display:block}
+.ind-fig img{width:100%}
+.ind-fig figcaption{padding:12px 18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink-soft)}
+
 /* tập đoàn */
 .group{background:var(--ink);color:#fff}
 .group .lede{color:#b9c2d8}
@@ -269,6 +280,7 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
     <nav aria-label="Mục lục">
       <a href="#giai-phap">Giải pháp</a>
       <a href="#ket-noi">Kết nối</a>
+      <a href="#theo-nganh">Theo ngành</a>
       <a href="#tap-doan">Tập đoàn</a>
       <a href="#ai">AI</a>
       <a href="#lo-trinh">Lộ trình</a>
@@ -526,6 +538,20 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
       </div>
       <img src="assets/ket-noi-he-thong.png" alt="Lưu đồ kết nối: kế toán ở trung tâm, nối với mua hàng, bán hàng, điều hành, nhân sự, ngân hàng điện tử, hóa đơn điện tử, thuế điện tử" width="1500" height="1083" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section class="block industry" id="theo-nganh">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Bức tranh đáp ứng theo ngành</h2>
+      <p class="lede">Mỗi ngành có chuỗi nghiệp vụ riêng. Chọn ngành của anh chị để xem MISA AMIS phủ những khâu nào và nối với đối tác nào.</p>
+    </div>
+    <div class="ind-tabs" role="tablist" aria-label="Ngành nghề" id="indTabs"></div>
+    <figure class="ind-fig" role="tabpanel" id="indPanel">
+      <a id="indLink" href="#" target="_blank" rel="noopener"><img id="indImg" alt="" loading="lazy"></a>
+      <figcaption id="indCap"></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -844,6 +870,40 @@ function pick(i){
   ul.replaceChildren(...g.apps.map(a => { const li = document.createElement("li"); li.textContent = a; return li; }));
 }
 pick(0);
+
+/* ====== Bức tranh đáp ứng theo ngành ====== */
+const INDUSTRIES = [
+  ["nha-phan-phoi", "Phân phối"],
+  ["ban-le", "Bán lẻ"],
+  ["dien-may", "Thiết bị điện máy"],
+  ["o-to-xe-may", "Ô tô, xe máy"],
+  ["xay-dung", "Xây dựng"],
+  ["van-tai-logistics", "Vận tải, logistics, kho bãi"],
+  ["dich-vu-chuyen-mon", "Dịch vụ chuyên môn"],
+  ["nha-hang", "Nhà hàng"],
+  ["du-lich", "Du lịch"],
+  ["giao-duc", "Giáo dục, đào tạo"],
+  ["thuc-pham-duoc-pham", "Sản xuất thực phẩm, dược phẩm"],
+  ["hoa-my-pham", "Sản xuất hóa mỹ phẩm, hóa chất"],
+  ["co-khi", "Sản xuất cơ khí, máy móc"],
+  ["may-mac", "Sản xuất may mặc"],
+  ["nhua-giay-cao-su", "Sản xuất nhựa, giấy, cao su"]
+];
+const indTabs = document.getElementById("indTabs");
+function pickIndustry(i){
+  const [slug, name] = INDUSTRIES[i], src = `assets/nganh/${slug}.jpg`;
+  [...indTabs.children].forEach((b, n) => b.setAttribute("aria-selected", n === i));
+  const img = document.getElementById("indImg");
+  img.src = src; img.alt = `Bức tranh đáp ứng tổng thể của MISA AMIS cho ngành ${name}`;
+  document.getElementById("indLink").href = src;
+  document.getElementById("indCap").textContent = `Ngành ${name.toLowerCase()}. Bấm vào hình để xem cỡ lớn.`;
+}
+INDUSTRIES.forEach(([, name], i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", "indPanel"); b.textContent = name;
+  b.addEventListener("click", () => pickIndustry(i)); indTabs.append(b);
+});
+pickIndustry(0);
 
 /* ====== Tab luồng nghiệp vụ ====== */
 const flowTabs = [...document.querySelectorAll(".flow-tabs [role=tab]")];
