@@ -699,9 +699,9 @@ const CONFIG = {
   // Nơi nhận form: URL Google Apps Script, Formspree... Để trống thì form chưa gửi đi đâu.
   formEndpoint: "https://script.google.com/macros/s/AKfycbzG6s0tProSomJZP2UP9qWI0mwOWFppVPkZNNnMYDuUkmPgQtwsCt1-_p7017cZryLjZg/exec",
   // Người tư vấn hiện ở chân trang.
-  contactName: "",
-  contactRole: "",
-  contactPhone: ""
+  contactName: "Hải",
+  contactRole: "tư vấn MISA AMIS",
+  contactPhone: "0778811655"
 };
 
 /* ====== Vòng tròn bốn nhóm ứng dụng ====== */
@@ -767,8 +767,14 @@ flowTabs.forEach((t, i) => {
 });
 
 /* ====== Chân trang ====== */
-document.getElementById("contactLine").textContent =
-  [CONFIG.contactName, CONFIG.contactRole, CONFIG.contactPhone].filter(Boolean).join(", ");
+const contactLine = document.getElementById("contactLine");
+contactLine.textContent = [CONFIG.contactName, CONFIG.contactRole].filter(Boolean).join(", ");
+if (CONFIG.contactPhone) {
+  const tel = document.createElement("a");
+  tel.href = "tel:" + CONFIG.contactPhone;
+  tel.textContent = CONFIG.contactPhone.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3");
+  contactLine.append(contactLine.textContent ? ", " : "", tel);
+}
 
 /* ====== Form đăng ký ====== */
 const form = document.getElementById("signupForm"), msg = document.getElementById("formMsg");
