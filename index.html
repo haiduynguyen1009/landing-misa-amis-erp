@@ -154,15 +154,57 @@ ul,ol{margin:0;padding:0;list-style:none}
 .diagram p{color:var(--ink-soft);margin-top:14px}
 
 /* theo ngành */
-.industry{background:var(--mist)}
+.industry{background:linear-gradient(180deg,#f3f6ff 0%,#eaf0ff 100%)}
 .ind-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .ind-tabs button{font:500 .95rem var(--body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .ind-tabs button:hover{border-color:var(--blue)}
 .ind-tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-.ind-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.ind-fig a{display:block}
-.ind-fig img{width:100%}
-.ind-fig figcaption{padding:12px 18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink-soft)}
+.pic{background:#fff;border-radius:24px;padding:32px;box-shadow:0 20px 50px -30px rgba(27,73,245,.45)}
+.pic-head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.pic-head h3{font-size:1.7rem}
+.pic-head p{color:var(--ink-soft);margin-top:8px;max-width:60ch}
+.pic-label{font-size:.85rem;font-weight:600;color:var(--ink-soft);margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--mist);font-size:.92rem;font-weight:500}
+.pill svg{width:24px;height:24px;padding:4px;border-radius:50%;background:#fff;color:var(--blue)}
+.pic-link{width:2px;height:26px;margin:6px auto;background:repeating-linear-gradient(180deg,#9db4ff 0 5px,transparent 5px 10px);background-size:2px 10px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:0 10px}}
+.pic-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gcard{border-radius:18px;padding:18px;background:var(--bg);border:1px solid var(--bd)}
+.gcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.gcard h4{margin:0;font:700 1.05rem/1.25 var(--display);color:var(--fg)}
+.gcard-apps{display:flex;gap:4px;flex-shrink:0}
+.gcard-apps img{width:30px;height:30px;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(15,26,54,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+.chips li{background:#fff;border-radius:10px;padding:7px 11px;font-size:.9rem;font-weight:500;box-shadow:0 1px 3px rgba(15,26,54,.1)}
+.chips.is-flow li{display:flex;align-items:center}
+.chips.is-flow li:not(:last-child)::after{content:"";width:16px;height:10px;margin:0 -30px 0 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h13M9.5 1.5 13 5 9.5 8.5' fill='none' stroke='%237a869f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chips.is-flow{gap:8px 28px}
+.t-o{--bg:#fff3e6;--bd:#ffe0bd;--fg:#a04e00}
+.t-p{--bg:#fdeef5;--bd:#f9d3e4;--fg:#a3246a}
+.t-v{--bg:#f1efff;--bd:#dcd8fb;--fg:#4a3fc0}
+.t-g{--bg:#e9f8ef;--bd:#c9ecd7;--fg:#0f7a45}
+.t-b{--bg:#e8f2ff;--bd:#c9defc;--fg:#1450b8}
+.t-y{--bg:#fff8dc;--bd:#f6e7a6;--fg:#7d6200}
+.hub{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0}
+.hub-logo{position:relative;flex-shrink:0;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(27,73,245,.25)}
+.hub-logo img{width:44px;height:44px}
+.hub-logo::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #9db4ff;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.hub b{display:block;font:700 1.1rem var(--display)}
+.hub span{color:var(--ink-soft);font-size:.92rem}
+.pic-commons{display:grid;grid-template-columns:1.15fr 1fr 1.3fr;gap:14px}
+.ccard{border-radius:18px;padding:18px;border:1px solid var(--line);border-top:4px solid var(--c);background:#fff}
+.ccard h4{margin:0 0 14px;font:700 1.05rem var(--display)}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px}
+.appgrid li{display:grid;justify-items:center;gap:6px;text-align:center;font-size:.78rem;line-height:1.25;color:var(--ink-soft)}
+.appgrid img{width:36px;height:36px}
+.ccard .chips{margin-top:14px}
+.ccard .chips li{background:var(--mist);box-shadow:none;font-size:.85rem;padding:5px 10px}
+.pic-partners{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.pic-partners .pill{background:#fff;border:1px dashed #b9c6e6;padding:7px 14px}
+.rise{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 
 /* tập đoàn */
 .group{background:var(--ink);color:#fff}
@@ -239,6 +281,9 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
   .top nav{display:none}
   .hero{padding:48px 0 56px}
   .hero-grid,.sol-grid,.ai-grid,.signup-grid,.diagram,.reports,.oneai,.trust-grid,.foot{grid-template-columns:minmax(0,1fr);gap:36px}
+  .pic-commons{grid-template-columns:minmax(0,1fr)}
+  .pic{padding:20px;border-radius:18px}
+  .pic-head h3{font-size:1.4rem}
   .sol.flip .sol-text{order:0}
   .needs{grid-template-columns:minmax(0,1fr);gap:32px}
   .block{padding:64px 0}
@@ -265,6 +310,7 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .seg{transition:none}
+  .pic-link,.hub-logo::before,.rise{animation:none}
 }
 </style>
 </head>
@@ -548,10 +594,7 @@ footer{padding:48px 0 96px;font-size:.92rem;color:var(--ink-soft);border-top:1px
       <p class="lede">Mỗi ngành có chuỗi nghiệp vụ riêng. Chọn ngành của anh chị để xem MISA AMIS phủ những khâu nào và nối với đối tác nào.</p>
     </div>
     <div class="ind-tabs" role="tablist" aria-label="Ngành nghề" id="indTabs"></div>
-    <figure class="ind-fig" role="tabpanel" id="indPanel">
-      <a id="indLink" href="#" target="_blank" rel="noopener"><img id="indImg" alt="" loading="lazy"></a>
-      <figcaption id="indCap"></figcaption>
-    </figure>
+    <div class="pic" role="tabpanel" id="indPanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -872,35 +915,133 @@ function pick(i){
 pick(0);
 
 /* ====== Bức tranh đáp ứng theo ngành ====== */
-const INDUSTRIES = [
-  ["nha-phan-phoi", "Phân phối"],
-  ["ban-le", "Bán lẻ"],
-  ["dien-may", "Thiết bị điện máy"],
-  ["o-to-xe-may", "Ô tô, xe máy"],
-  ["xay-dung", "Xây dựng"],
-  ["van-tai-logistics", "Vận tải, logistics, kho bãi"],
-  ["dich-vu-chuyen-mon", "Dịch vụ chuyên môn"],
-  ["nha-hang", "Nhà hàng"],
-  ["du-lich", "Du lịch"],
-  ["giao-duc", "Giáo dục, đào tạo"],
-  ["thuc-pham-duoc-pham", "Sản xuất thực phẩm, dược phẩm"],
-  ["hoa-my-pham", "Sản xuất hóa mỹ phẩm, hóa chất"],
-  ["co-khi", "Sản xuất cơ khí, máy móc"],
-  ["may-mac", "Sản xuất may mặc"],
-  ["nhua-giay-cao-su", "Sản xuất nhựa, giấy, cao su"]
+const APPS = {
+  ketoan:"Kế toán", muahang:"Mua hàng", khohang:"Kho hàng", meinvoice:"Hóa đơn điện tử", mtax:"Thuế điện tử",
+  crm:"CRM", aimarketing:"aiMarketing", khuyenmai:"Khuyến mại", sanxuat:"Sản xuất", eshop:"eShop", cukcuk:"CukCuk", emis:"EMIS",
+  muctieu:"Mục tiêu", tuyendung:"Tuyển dụng", thongtinnhansu:"Thông tin nhân sự", chamcong2:"Chấm công", tienluong:"Tiền lương",
+  bhxh:"BHXH", thuetncn:"Thuế TNCN", danhgia:"Đánh giá",
+  phonghop:"Phòng họp", taisan:"Tài sản", congviec:"Công việc", dieuhanh:"Điều hành", wesign:"WeSign", esign:"Chữ ký số",
+  ghichep:"Ghi chép", vanthu:"Văn thư", quytrinh:"Quy trình", workflow:"Workflow", mangxahoi:"Mạng xã hội", chat:"Chat"
+};
+const G = {
+  kd: { t:"Marketing và kinh doanh", a:["aimarketing","crm","khuyenmai"], flow:1, s:["Marketing","Đơn hàng bán","Dự án bán hàng","Chăm sóc khách hàng"] },
+  kho: { t:"Kho và giao vận", a:["khohang"], s:["Nhập kho","Xuất kho","Giao hàng","Quản lý tồn kho","Kiểm kê","Điều chuyển"] },
+  mua: { t:"Mua hàng", a:["muahang"], flow:1, s:["Tiếp nhận yêu cầu mua sắm","Mua theo chỉ định, kế hoạch, thỏa thuận hoặc quy trình"] },
+  muaNK: { t:"Mua hàng", a:["muahang"], flow:1, s:["Tiếp nhận yêu cầu mua sắm","Mua theo chỉ định, kế hoạch, thỏa thuận hoặc quy trình","Thủ tục nhập khẩu"] },
+  dv: { t:"Tư vấn dịch vụ", a:["crm"], flow:1, s:["Tiếp nhận yêu cầu sửa chữa, bảo dưỡng","Báo giá","Bàn giao và thu tiền"] }
+};
+const SX = [
+  { t:"Kinh doanh", a:["aimarketing","crm","khuyenmai"], s:["Đơn hàng bán","Dự báo bán hàng","Marketing","Chăm sóc khách hàng"] },
+  { t:"Kế hoạch sản xuất", a:["sanxuat"], flow:1, s:["Lập kế hoạch sản xuất","Cân đối năng lực sản xuất","Hoạch định nhu cầu nguyên vật liệu","Lập yêu cầu mua sắm"] },
+  { t:"Điều phối sản xuất", a:["sanxuat"], flow:1, s:["Xây dựng lịch trình","Phát lệnh sản xuất","Yêu cầu xuất nguyên vật liệu","Theo dõi tiến độ","Báo cáo kết quả"] },
+  G.mua, G.kho,
+  { t:"Sản xuất và chất lượng", a:["sanxuat"], flow:1, s:["Sản xuất","Kiểm soát chất lượng","Thống kê sản xuất","Nhập kho thành phẩm"] },
+  { t:"Kỹ thuật", a:["sanxuat"], s:["Theo dõi máy móc thiết bị","Báo cáo hiệu suất máy móc"] }
 ];
-const indTabs = document.getElementById("indTabs");
+const SX_ACT = ["Khách hàng","Đại lý, nhà phân phối","Nhà cung cấp"];
+const INDUSTRIES = [
+  { name:"Phân phối", lede:"Đơn của đại lý đi thẳng sang kho, giao hàng và công nợ, không qua file trung gian.",
+    actors:["Khách hàng","Đại lý, nhà phân phối","Nhà cung cấp"], groups:[G.kd, G.kho, G.muaNK], extra:["Đối tác vận chuyển","Hải quan"] },
+  { name:"Bán lẻ", lede:"Cửa hàng, kênh online và kho tổng dùng chung một số tồn.",
+    actors:["Khách hàng","Nhà cung cấp"], groups:[
+      { t:"Cửa hàng", a:["eshop"], s:["Bán hàng tại cửa hàng"] },
+      { t:"Kinh doanh online, khách hàng lớn", a:["aimarketing","crm"], flow:1, s:["Marketing","Đơn hàng bán"] },
+      { ...G.kho, t:"Kho online, kho tổng, kho cửa hàng" }, G.muaNK ], extra:["Đối tác vận chuyển","Hải quan"] },
+  { name:"Thiết bị điện máy", lede:"Bán hàng và dịch vụ sửa chữa, bảo dưỡng sau bán chạy trên cùng dữ liệu khách hàng.",
+    actors:["Khách hàng","Đại lý, nhà phân phối","Nhà cung cấp"], groups:[G.kd, G.kho, G.muaNK, G.dv,
+      { t:"Kỹ thuật", a:["congviec"], flow:1, s:["Kiểm tra thiết bị","Yêu cầu xuất vật tư","Sửa chữa"] } ], extra:["Đối tác vận chuyển","Hải quan"] },
+  { name:"Ô tô, xe máy", lede:"Từ bán xe đến xưởng dịch vụ: nhận xe, báo giá, xuất vật tư, sửa chữa, bàn giao.",
+    actors:["Khách hàng","Đại lý, nhà phân phối","Hãng xe, nhà cung cấp"], groups:[{ ...G.kd, t:"Marketing và kinh doanh xe" }, G.kho, G.muaNK, G.dv,
+      { t:"Kỹ thuật", a:["congviec"], flow:1, s:["Kiểm tra xe","Yêu cầu xuất vật tư","Sửa chữa"] } ], extra:["Đối tác vận chuyển","Hải quan"] },
+  { name:"Xây dựng", lede:"Theo dõi dự án từ lúc lập danh mục đầu tư, đấu thầu đến thi công, nghiệm thu và bảo hành.",
+    actors:["Chủ đầu tư","Nhà thầu","Khách hàng","Nhà cung cấp"], groups:[
+      { t:"Đầu tư và quản lý dự án", a:[], s:["Lập danh mục đầu tư","Dự toán chi phí","Quản lý tài liệu","Theo dõi tiến độ dự án"] },
+      { t:"Mời thầu và nhà thầu", a:[], s:["Mời thầu, lựa chọn nhà thầu","Cấp phát vật tư cho nhà thầu","Theo dõi bảo hành dự án"] },
+      { t:"Kinh doanh bất động sản", a:[], flow:1, s:["Bán hàng","Bàn giao","Theo dõi cấp sổ","Chăm sóc khách hàng"] },
+      { t:"Đấu thầu", a:["congviec"], flow:1, s:["Nhận hồ sơ mời thầu","Làm hồ sơ đấu thầu","Theo dõi tiến độ, tổ chức nghiệm thu"] },
+      { t:"Kế hoạch và thi công", a:["congviec"], flow:1, s:["Lập kế hoạch thi công","Thi công","Quản lý vật tư công trường","Nghiệm thu","Theo dõi bảo hành"] },
+      { ...G.mua, t:"Mua sắm vật tư", a:["ketoan"] } ], extra:[] },
+  { name:"Vận tải, logistics, kho bãi", lede:"Nhận đơn, kiểm tra kho trống và lịch xe, báo giá, ký hợp đồng rồi điều phối vận chuyển.",
+    actors:["Khách hàng","Nhà cung cấp dịch vụ xuất nhập khẩu, vận chuyển"], groups:[
+      { t:"Marketing và kinh doanh", a:["aimarketing","crm","khuyenmai"], flow:1, s:["Marketing","Tiếp nhận đơn hàng","Kiểm tra kho trống, lịch và đơn giá vận chuyển","Báo giá","Hợp đồng"] },
+      { t:"Kho", a:["khohang"], s:["Nhập kho","Xuất kho","Kiểm kê","Điều chuyển"] },
+      { t:"Điều phối và đội xe", a:[], flow:1, s:["Sắp xếp lịch vận chuyển","Vận chuyển"] },
+      { t:"Xuất nhập khẩu", a:[], s:["Thủ tục nhập khẩu hàng hóa"] } ], extra:["Hải quan"] },
+  { name:"Dịch vụ chuyên môn", lede:"Từ cơ hội bán hàng đến lúc thực hiện dịch vụ, dự án và thu tiền.",
+    actors:["Khách hàng"], groups:[
+      { t:"Marketing và kinh doanh", a:["aimarketing","crm","khuyenmai"], flow:1, s:["Marketing","Đơn hàng dịch vụ","Chăm sóc khách hàng"] },
+      { t:"Dịch vụ chuyên môn", a:["congviec"], s:["Thực hiện dịch vụ, dự án"] } ], extra:[] },
+  { name:"Nhà hàng", lede:"Bán tại nhà hàng, đơn online, kho bếp và mua nguyên liệu nối với nhau.",
+    actors:["Khách hàng","Nhà cung cấp"], groups:[
+      { t:"Nhà hàng", a:["cukcuk"], s:["Bán hàng tại nhà hàng"] },
+      { t:"Kinh doanh online, khách hàng lớn", a:["aimarketing"], flow:1, s:["Marketing","Đơn hàng bán","Giao hàng"] },
+      { t:"Kho, bếp", a:["khohang"], s:["Quản lý tồn kho","Nhập kho","Xuất kho","Kiểm kê","Điều chuyển"] }, G.mua ], extra:["Đối tác vận chuyển"] },
+  { name:"Du lịch", lede:"Nhận yêu cầu, lấy báo giá nhà cung cấp, chốt hợp đồng rồi điều hành tour và đội xe.",
+    actors:["Khách hàng","Nhà cung cấp dịch vụ, vận chuyển"], groups:[
+      { t:"Marketing và kinh doanh", a:["aimarketing","crm","khuyenmai"], flow:1, s:["Marketing","Tiếp nhận đơn hàng","Kiểm tra báo giá nhà cung cấp","Báo giá","Hợp đồng","Đặt dịch vụ của nhà cung cấp"] },
+      { t:"Điều hành tour", a:["congviec"], s:["Sắp xếp hướng dẫn viên","Sắp xếp lịch vận chuyển hành khách"] },
+      { t:"Đội xe", a:["congviec"], s:["Vận chuyển"] } ], extra:[] },
+  { name:"Giáo dục, đào tạo", lede:"Từ lúc nhận thông tin học viên đến tuyển sinh, xếp lớp và quản lý giảng viên.",
+    actors:["Khách hàng","Phụ huynh","Giảng viên"], groups:[
+      { t:"Marketing và kinh doanh", a:["aimarketing","crm","khuyenmai"], flow:1, s:["Marketing","Tiếp nhận thông tin học viên","Chăm sóc khách hàng"] },
+      { t:"Tuyển sinh và giảng dạy", a:["emis"], s:["Tuyển sinh","Tổ chức lớp","Quản lý giảng viên"] } ], extra:[] },
+  { name:"Sản xuất thực phẩm, dược phẩm", lede:"Kế hoạch sản xuất bám theo đơn hàng, nguyên vật liệu và chất lượng được theo dõi từng khâu.", actors:SX_ACT, groups:SX, extra:["Đối tác vận chuyển"] },
+  { name:"Sản xuất hóa mỹ phẩm, hóa chất", lede:"Từ dự báo bán hàng đến lệnh sản xuất, kiểm soát chất lượng và nhập kho thành phẩm.", actors:SX_ACT, groups:SX, extra:["Đối tác vận chuyển"] },
+  { name:"Sản xuất cơ khí, máy móc", lede:"Đơn hàng, kế hoạch sản xuất, vật tư và hiệu suất máy móc nằm trên một dòng dữ liệu.", actors:SX_ACT, groups:SX, extra:["Đối tác vận chuyển"] },
+  { name:"Sản xuất may mặc", lede:"Cân đối năng lực chuyền, nguyên phụ liệu và tiến độ theo từng đơn hàng.", actors:SX_ACT, groups:SX, extra:["Đối tác vận chuyển"] },
+  { name:"Sản xuất nhựa, giấy, cao su", lede:"Lập kế hoạch, phát lệnh sản xuất và theo dõi máy móc, chất lượng theo từng lô.", actors:SX_ACT, groups:SX, extra:["Đối tác vận chuyển"] }
+];
+const COMMONS = [
+  { t:"Tài chính kế toán", c:"#1b49f5", a:["ketoan","meinvoice","mtax"],
+    s:["Thu chi tiền mặt, tiền gửi","Bán hàng, xuất hóa đơn","Doanh thu","Công nợ","Kho","Mua hàng","Tài sản cố định, công cụ dụng cụ","Thuế","Giá thành","Chi phí","Ngân sách"] },
+  { t:"Nhân sự", c:"#e5484d", a:["muctieu","tuyendung","thongtinnhansu","chamcong2","tienluong","bhxh","thuetncn","danhgia"], s:[] },
+  { t:"Vận hành, hành chính", c:"#f08a1c", a:["phonghop","taisan","congviec","dieuhanh","wesign","esign","ghichep","vanthu","quytrinh","workflow","mangxahoi","chat"], s:[] }
+];
+const PARTNERS = ["Ngân hàng","Cơ quan thuế","Bảo hiểm xã hội","Sàn tuyển dụng","Email, SMS, tổng đài, Zalo","Lưu trữ đám mây"];
+const TONES = ["o","p","v","g","b","y"];
+const ICON_PERSON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>';
+const appImg = (k, size) => `<img src="assets/apps/${k}.svg" alt="${APPS[k]}" title="${APPS[k]}" width="${size}" height="${size}" loading="lazy">`;
+const stepList = (g) => g.s.length ? `<${g.flow ? "ol" : "ul"} class="chips${g.flow ? " is-flow" : ""}">${g.s.map(x => `<li>${x}</li>`).join("")}</${g.flow ? "ol" : "ul"}>` : "";
+
+const indTabs = document.getElementById("indTabs"), indPanel = document.getElementById("indPanel");
 function pickIndustry(i){
-  const [slug, name] = INDUSTRIES[i], src = `assets/nganh/${slug}.jpg`;
-  [...indTabs.children].forEach((b, n) => b.setAttribute("aria-selected", n === i));
-  const img = document.getElementById("indImg");
-  img.src = src; img.alt = `Bức tranh đáp ứng tổng thể của MISA AMIS cho ngành ${name}`;
-  document.getElementById("indLink").href = src;
-  document.getElementById("indCap").textContent = `Ngành ${name.toLowerCase()}. Bấm vào hình để xem cỡ lớn.`;
+  const d = INDUSTRIES[i]; let n = 0;
+  [...indTabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  indPanel.innerHTML = `
+    <div class="pic-head">
+      <div><h3>${d.name}</h3><p>${d.lede}</p></div>
+      <a class="btn" href="#dang-ky">Nhận tư vấn cho ngành này</a>
+    </div>
+    <p class="pic-label">Bên ngoài doanh nghiệp</p>
+    <ul class="pills">${d.actors.map(x => `<li class="pill rise" style="--i:${n++}">${ICON_PERSON}${x}</li>`).join("")}</ul>
+    <div class="pic-link"></div>
+    <p class="pic-label">Nghiệp vụ riêng của ngành</p>
+    <div class="pic-groups">${d.groups.map((g, k) => `
+      <article class="gcard t-${TONES[k % TONES.length]} rise" style="--i:${n++}">
+        <div class="gcard-top"><h4>${g.t}</h4><div class="gcard-apps">${g.a.map(a => appImg(a, 30)).join("")}</div></div>
+        ${stepList(g)}
+      </article>`).join("")}</div>
+    <div class="pic-link"></div>
+    <div class="hub rise" style="--i:${n++}">
+      <div class="hub-logo"><img src="assets/logo-amis.svg" alt="" width="44" height="44"></div>
+      <div><b>MISA AMIS</b><span>Mọi nghiệp vụ đổ về một dữ liệu dùng chung</span></div>
+    </div>
+    <div class="pic-link"></div>
+    <p class="pic-label">Nền chung cho mọi ngành</p>
+    <div class="pic-commons">${COMMONS.map(c => `
+      <article class="ccard rise" style="--c:${c.c};--i:${n++}">
+        <h4>${c.t}</h4>
+        <ul class="appgrid">${c.a.map(a => `<li>${appImg(a, 36)}${APPS[a]}</li>`).join("")}</ul>
+        ${stepList(c)}
+      </article>`).join("")}</div>
+    <div class="pic-partners">
+      <p class="pic-label">Kết nối sẵn với bên ngoài</p>
+      <ul class="pills">${[...PARTNERS, ...d.extra].map(x => `<li class="pill">${x}</li>`).join("")}</ul>
+    </div>`;
 }
-INDUSTRIES.forEach(([, name], i) => {
+INDUSTRIES.forEach((d, i) => {
   const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
-  b.setAttribute("aria-controls", "indPanel"); b.textContent = name;
+  b.setAttribute("aria-controls", "indPanel"); b.textContent = d.name;
   b.addEventListener("click", () => pickIndustry(i)); indTabs.append(b);
 });
 pickIndustry(0);
